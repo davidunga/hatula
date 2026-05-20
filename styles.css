@@ -1,0 +1,17 @@
+.intruder-cat {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 450px;
+  height: 450px;
+  z-index: 2147483647;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  /* Centered transform so rotation around center is symmetric. */
+  transform-origin: 50% 50%;
+  /* Square padded PNG fills the box exactly. */
+  object-fit: contain;
+}
