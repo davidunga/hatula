@@ -19,7 +19,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["hatula.png"],
+      "resources": ["hatula.png", "hatula2.webp", "hatula3.webp"],
       "matches": ["<all_urls>"]
     }
   ],

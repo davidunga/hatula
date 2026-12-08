@@ -1,9 +1,11 @@
 (() => {
-  const CAT_URL = chrome.runtime.getURL("hatula.png");
+  const CAT_URLS = ["hatula.png", "hatula2.webp", "hatula3.webp"].map((f) =>
+    chrome.runtime.getURL(f),
+  );
   const CAT_SIZE = 450; // square box; rotation around center is symmetric.
 
   // Preload so the first peek doesn't wait on disk.
-  new Image().src = CAT_URL;
+  for (const url of CAT_URLS) new Image().src = url;
 
   const MIN_DELAY_MS = 16 * 60_000; // ~20 min between peeks
   const MAX_DELAY_MS = 24 * 60_000;
@@ -72,7 +74,7 @@
     if (document.hidden) return;
 
     const el = document.createElement("img");
-    el.src = CAT_URL;
+    el.src = choice(CAT_URLS);
     el.alt = "";
     el.draggable = false;
     el.className = "intruder-cat";
